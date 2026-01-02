@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) navigator.serviceWorker.register('/vue-animal-shogi/dev-sw.js?dev-sw', { scope: '/vue-animal-shogi/', type: 'classic' })
