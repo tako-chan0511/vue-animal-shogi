@@ -1,6 +1,6 @@
 <template>
   <div class="game-container">
-    <h2>🦁 どうぶつしょうぎ (千日手対応) 🦁</h2>
+    <h2>🦁 vue3 どうぶつしょうぎ (千日手対応) 🦁</h2>
 
     <div class="hand-area player-2">
       <span>相手(AI)の持ち駒:</span>
@@ -211,7 +211,7 @@ function calculateMovableArea(cell: CellState) {
 }
 
 // --- イベントハンドラ ---
-function handleHandClick(p: Piece, index: number, owner: number) {
+function handleHandClick(_p: Piece, index: number, owner: number) {
   if (winner.value || turn.value !== owner) return;
   selectedCell.value = null;
   selectedHandIndex.value = index;
@@ -327,7 +327,7 @@ function generateAllMoves(owner: number): Move[] {
   });
   const hand = owner === 1 ? player1Hand : player2Hand;
   const emptyCells = cells.filter(c => !c.piece);
-  hand.forEach((p, idx) => {
+  hand.forEach((_p, idx) => {
     emptyCells.forEach(ec => {
       moves.push({ type: 'drop', handIndex: idx, toId: ec.id });
     });

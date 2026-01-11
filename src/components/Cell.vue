@@ -23,7 +23,7 @@ export interface Piece {
   owner: 1 | 2;
 }
 
-const props = defineProps<{
+defineProps<{
   piece: Piece | null;
   isSelected?: boolean; // 追加
   isMovable?: boolean;  // 追加
